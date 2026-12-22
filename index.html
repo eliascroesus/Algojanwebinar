@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FREE Live Workshop with Algo Jan · The Algo Autopilot Method</title>
+<meta name="description" content="Free live workshop: how Jan uses trading algorithms to take on prop firm challenges without placing the trades himself. Verified track record shown live, red months included.">
+<meta name="theme-color" content="#0b0906">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ COLOURS (change gold here) ============ */
+  :root{
+    --bg:#0b0906;
+    --bg-2:#14100a;
+    --panel:#17120b;
+    --line:rgba(232,190,95,.22);
+    --gold-1:#fff1c1;
+    --gold-2:#f5d27a;
+    --gold-3:#e2ad45;
+    --gold-4:#b9802a;
+    --gold-grad:linear-gradient(180deg,#fff3c9 0%,#f5d27a 35%,#e2ad45 70%,#b9802a 100%);
+    --text:#f6efe2;
+    --muted:#b6a98f;
+    --red:#e5373f;
+    --green:#2ad17b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    color:var(--text);background:var(--bg);line-height:1.45;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit}
+  .display{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em}
+  .gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ============ TOP BAR ============ */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(90deg,#1a1309,#2a1e0c 50%,#1a1309);
+    border-bottom:1px solid var(--line);
+    text-align:center;padding:9px 12px;
+    font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .topbar .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgba(229,55,63,.7);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,55,63,.6)}70%{box-shadow:0 0 0 9px rgba(229,55,63,0)}100%{box-shadow:0 0 0 0 rgba(229,55,63,0)}}
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(900px 420px at 50% 0%,rgba(226,173,69,.28),transparent 65%),
+      radial-gradient(600px 300px at 50% 40%,rgba(185,128,42,.12),transparent 70%),
+      linear-gradient(180deg,#110d07 0%,var(--bg) 60%);
+    padding:18px 16px 56px;
+  }
+  .wrap{max-width:720px;margin:0 auto;position:relative}
+
+  /* hero visual */
+  .visual{position:relative;height:250px;margin:0 auto 6px;max-width:760px}
+  .portrait{
+    position:absolute;left:50%;top:0;transform:translateX(-50%);
+    width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%,#3a2a12,#120d06 70%);
+    border:2px solid rgba(245,210,122,.55);
+    box-shadow:0 0 60px rgba(226,173,69,.35),inset 0 0 30px rgba(0,0,0,.6);
+    overflow:hidden;display:flex;align-items:center;justify-content:center;
+  }
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .portrait .mono{font-family:"Plus Jakarta Sans";font-weight:800;font-size:64px}
+  .wordmark{
+    position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+    text-align:center;white-space:nowrap;
+    filter:drop-shadow(0 4px 14px rgba(0,0,0,.9));
+  }
+  .wordmark .big{display:block;padding:0 .12em 0 .04em;font-family:"Plus Jakarta Sans";font-weight:800;font-size:44px;line-height:.9;letter-spacing:-.02em;font-style:italic;text-transform:uppercase}
+  .wordmark .small{display:block;font-size:11px;letter-spacing:.55em;font-weight:700;color:var(--gold-2);margin-top:6px;padding-left:.55em}
+
+  .float{
+    position:absolute;width:170px;padding:10px 12px;border-radius:12px;
+    background:linear-gradient(180deg,rgba(40,30,15,.92),rgba(20,15,8,.92));
+    border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.55);
+    font-size:11px;color:var(--muted);
+  }
+  .float b{color:var(--text);font-size:12px;display:block}
+  .float .tick{color:var(--green);font-weight:700}
+  .float .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+  .float.f1{left:0;top:18px;transform:rotate(-5deg)}
+  .float.f2{left:24px;top:128px;transform:rotate(-2deg)}
+  .float.f3{right:0;top:12px;transform:rotate(5deg)}
+  .float.f4{right:24px;top:124px;transform:rotate(3deg)}
+  .spark{width:100%;height:34px;margin-top:6px}
+
+  .host{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:max-content;max-width:100%;margin:6px auto 16px;
+    padding:7px 14px 7px 7px;border-radius:999px;
+    background:linear-gradient(180deg,#fff1c1,#e8bb5c);color:#1a1206;
+    font-weight:800;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
+    box-shadow:0 0 24px rgba(226,173,69,.35);
+  }
+  .host .av{width:26px;height:26px;border-radius:50%;background:#1a1206;color:var(--gold-2);display:flex;align-items:center;justify-content:center;font-size:12px;overflow:hidden}
+  .host .av img{width:100%;height:100%;object-fit:cover}
+  .host .sep{width:1px;height:14px;background:rgba(26,18,6,.35)}
+
+  h1{
+    text-align:center;font-weight:800;font-size:44px;line-height:1.08;margin:0 auto 14px;max-width:860px;
+  }
+  h1 .q{font-style:italic;font-weight:700}
+  h1 u{text-decoration:underline;text-decoration-color:var(--gold-3);text-decoration-thickness:4px;text-underline-offset:6px}
+  .sub{text-align:center;font-size:19px;color:#e9dfcc;max-width:640px;margin:0 auto 22px}
+  .sub b{color:#fff}
+
+  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px;margin:0 auto 22px}
+  .badge{
+    display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
+    background:rgba(255,255,255,.03);border:1px solid var(--line);
+  }
+  .badge .ic{flex:0 0 32px;height:32px;border-radius:50%;background:rgba(245,210,122,.12);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold-2)}
+  .badge small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-3);text-transform:uppercase}
+  .badge span{font-weight:800;font-size:15px;font-family:"Plus Jakarta Sans"}
+
+  /* ============ FORM CARD ============ */
+  .card{
+    max-width:620px;margin:0 auto;border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg,#22190c,#15100a);
+    border:1px solid rgba(245,210,122,.4);
+    box-shadow:0 0 0 1px rgba(0,0,0,.4),0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(226,173,69,.18);
+  }
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px dashed rgba(245,210,122,.35)}
+  .card-head h2{font-family:"Plus Jakarta Sans";font-weight:800;font-size:21px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
+  .card-head p{font-weight:800;font-size:12.5px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
+  .timer{display:flex;gap:6px}
+  .timer div{
+    width:56px;padding:6px 0 4px;border-radius:9px;text-align:center;
+    background:var(--gold-grad);color:#1a1206;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
+  }
+  .timer b{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:22px;line-height:1}
+  .timer i{display:block;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;margin-top:2px}
+
+  form{padding:18px}
+  .field{margin-bottom:11px}
+  .field input,.phone select{
+    width:100%;height:54px;border-radius:10px;border:1px solid #d9cfbd;background:#fff;color:#16110a;
+    font:500 16px Inter,sans-serif;padding:0 16px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .field input:focus,.phone select:focus{border-color:var(--gold-3);box-shadow:0 0 0 3px rgba(226,173,69,.35)}
+  .field input::placeholder{color:#8a8172}
+  .phone{display:flex;gap:0}
+  .phone select{width:110px;flex:0 0 110px;border-radius:10px 0 0 10px;border-right:0;padding:0 8px 0 12px;font-size:15px;appearance:none;-webkit-appearance:none;background:#f6f1e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23555' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
+  .phone input{border-radius:0 10px 10px 0}
+  .err{display:none;color:#ff8a8a;font-size:13px;margin:-4px 0 10px 2px}
+
+  .cta{
+    width:100%;border:0;cursor:pointer;border-radius:12px;margin-top:6px;
+    padding:16px 14px 13px;color:#1a1206;text-align:center;
+    background:var(--gold-grad);
+    box-shadow:0 0 0 2px rgba(255,241,193,.35),0 10px 30px rgba(226,173,69,.45),inset 0 -3px 0 rgba(0,0,0,.18);
+    transition:transform .12s,filter .12s;animation:glow 2.4s ease-in-out infinite;
+  }
+  .cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  .cta:active{transform:translateY(1px)}
+  .cta .l1{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:27px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
+  .cta .l2{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:5px;opacity:.8}
+  @keyframes glow{0%,100%{box-shadow:0 0 0 2px rgba(255,241,193,.35),0 10px 30px rgba(226,173,69,.35),inset 0 -3px 0 rgba(0,0,0,.18)}50%{box-shadow:0 0 0 2px rgba(255,241,193,.55),0 10px 44px rgba(226,173,69,.7),inset 0 -3px 0 rgba(0,0,0,.18)}}
+
+  .proof{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
+  .pill-red{background:var(--red);color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.05em;padding:5px 10px;border-radius:999px;text-transform:uppercase}
+  .pill-red::before{content:"";display:inline-block;width:6px;height:6px;background:#fff;border-radius:50%;margin-right:6px;vertical-align:1px}
+  .proof b{color:var(--text)}
+  .lock{text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px}
+
+  .thanks{display:none;padding:28px 20px;text-align:center}
+  .thanks h3{font-family:"Plus Jakarta Sans";font-size:26px;margin-bottom:8px}
+  .thanks p{color:var(--muted)}
+
+  .consent{max-width:620px;margin:18px auto 0;font-size:10.5px;line-height:1.5;color:#8d8371;text-align:center}
+  .consent a{color:#c9bda6}
+
+  /* ============ WHAT YOU'LL SEE ============ */
+  .learn{padding:46px 16px 40px;background:var(--bg-2);border-top:1px solid var(--line)}
+  .learn h3{text-align:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:28px;margin-bottom:6px}
+  .learn .k{text-align:center;color:var(--gold-3);font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+  .list{max-width:640px;margin:22px auto 0;display:grid;gap:10px}
+  .li{display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+  .li .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold-grad);color:#1a1206;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .li p{font-size:15.5px;color:#e9dfcc}
+  .li p b{color:#fff}
+  .again{display:block;max-width:420px;margin:26px auto 0;text-decoration:none}
+
+  /* ============ TICKER ============ */
+  .ticker{overflow:hidden;background:var(--gold-grad);color:#1a1206;border-top:1px solid #fff3c9;border-bottom:1px solid #8a5f1f}
+  .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+  .track span{white-space:nowrap;padding:11px 18px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+  .track span::after{content:"◆";margin-left:36px;opacity:.6}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ============ FOOTER ============ */
+  footer{background:#000;padding:40px 18px 50px;color:#8d8371;font-size:12.5px;text-align:center}
+  .logo{font-family:"Plus Jakarta Sans";font-weight:800;font-size:26px;letter-spacing:-.02em;margin-bottom:14px}
+  footer .links{margin:14px 0 22px;font-weight:600;color:#d8ccb5}
+  footer .links a{text-decoration:none;margin:0 6px}
+  footer .disc{max-width:980px;margin:0 auto 14px;line-height:1.6}
+
+  /* ============ MOBILE ============ */
+  @media (max-width:760px){
+    .float{display:none}
+    .visual{height:118px;margin-bottom:0}
+    .portrait{width:92px;height:92px}
+    .portrait .mono{font-size:40px}
+    .wordmark .big{font-size:26px}
+    .wordmark .small{font-size:9px;margin-top:4px}
+    .wordmark{bottom:0}
+  }
+  @media (max-width:560px){
+    .topbar{font-size:10.5px;padding:7px 8px;letter-spacing:.02em}
+    .hero{padding:12px 12px 40px}
+    .host{font-size:11px;margin:6px auto 12px}
+    h1{font-size:24px;line-height:1.14;margin-bottom:8px}
+    h1 u{text-decoration-thickness:3px;text-underline-offset:4px}
+    .host .hide-sm{display:none}
+    .sub{font-size:14.5px;margin-bottom:14px}
+    .badges{gap:6px;margin-bottom:16px}
+    .badge{flex-direction:column;text-align:center;gap:5px;padding:9px 4px}
+    .badge .ic{flex-basis:auto;width:26px;height:26px}
+    .badge small{font-size:8.5px;letter-spacing:.08em}
+    .badge span{font-size:12.5px}
+    .card-head{padding:13px 14px;flex-wrap:wrap}
+    .card-head h2{font-size:18px}
+    .card-head p{font-size:11px}
+    .timer div{width:44px}
+    .timer b{font-size:19px}
+    form{padding:14px}
+    .field input,.phone select{height:52px}
+    .cta .l1{font-size:22px}
+    .cta .l2{font-size:10.5px}
+    .learn h3{font-size:23px}
+    .badges{display:none}
+    h1 u{text-decoration:none}
+    .card-head{justify-content:center;text-align:center;gap:8px;padding:11px 10px}
+    .card-head h2{font-size:17px}
+    .timer{gap:5px}
+    .timer div{width:52px;padding:5px 0 3px}
+    .timer b{font-size:18px}
+    .timer i{font-size:7.5px;letter-spacing:.04em}
+    .visual{height:104px}
+    .portrait{width:80px;height:80px}
+    .wordmark .big{font-size:23px}
+  }
+  @media (max-width:380px){
+    h1{font-size:22px}
+    .card-head{justify-content:center;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){.track,.cta,.topbar .dot{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     EDIT THESE BEFORE GOING LIVE (search for "SETTINGS" in the script at the bottom too)
+     - Webinar date/time
+     - Form destination (GoHighLevel / Zapier webhook URL)
+     - Company name in the consent text + footer
+     - Jan's photo: put a file at assets/jan.png
+     ============================================================ -->
+
+<div class="topbar"><span class="dot"></span><span id="topbarText">100% Free Live Workshop · Register Now To Claim Your Spot!</span></div>
+
+<section class="hero">
+  <div class="wrap" style="max-width:820px">
+
+    <!-- HERO VISUAL: Jan's photo in the middle, proof cards around it -->
+    <div class="visual" aria-hidden="true">
+      <div class="float f1">
+        <b>Prop Challenge · Phase 1</b>
+        <div class="row"><span>Status</span><span class="tick">✓ Passed</span></div>
+        <div class="row"><span>Trades placed by hand</span><span style="color:var(--gold-2);font-weight:700">0</span></div>
+      </div>
+      <div class="float f2">
+        <b>Verified track record</b>
+        <svg class="spark" viewBox="0 0 160 34" preserveAspectRatio="none"><polyline fill="none" stroke="#e2ad45" stroke-width="2" points="0,30 14,27 26,28 40,22 52,24 66,18 78,20 92,14 104,17 118,11 130,13 144,7 160,4"/></svg>
+        <div class="row"><span>Red months</span><span style="color:#ff8a8a;font-weight:700">still shown</span></div>
+      </div>
+      <div class="float f3">
+        <b>Verification</b>
+        <div class="row"><span>Status</span><span class="tick">✓ Passed</span></div>
+        <div class="row"><span>Hours watching charts</span><span style="color:var(--gold-2);font-weight:700">0</span></div>
+      </div>
+      <div class="float f4">
+        <b>Algo running · live</b>
+        <div class="row"><span>MetaTrader 5</span><span class="tick">● On</span></div>
+        <div class="row"><span>You</span><span style="color:var(--gold-2);font-weight:700">at work</span></div>
+      </div>
+
+      <div class="portrait">
+        <img src="assets/jan.png" alt="" onerror="this.remove()">
+        <span class="mono gold-text">J</span>
+      </div>
+      <div class="wordmark">
+        <span class="big gold-text">Algo Autopilot</span>
+        <span class="small">LIVE WORKSHOP</span>
+      </div>
+    </div>
+
+    <div class="host">
+      <span class="av"><img src="assets/jan.png" alt="" onerror="this.remove()">J</span>
+      Hosted by Algo Jan <span class="sep"></span> <span>🇨🇭 Verified<span class="hide-sm"> Track Record</span></span>
+    </div>
+
+    <h1 class="display">
+      <span class="q">“Swiss Algo Trader Reveals:</span> The <span class="gold-text">Simplest Way</span> To Get <span class="gold-text">Funded By A Prop Firm</span> Without Placing A Single Trade Yourself, Using <u>The ‘Algo Autopilot’ Method</u>…”
+    </h1>
+    <p class="sub">…Even If You’ve <b>Failed Challenges Before</b>, Work A Full-Time Job, Or <b>Have Never Traded In Your Life!</b></p>
+
+    <div class="badges">
+      <div class="badge">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg></div>
+        <div><small>Cost to attend</small><span>100% Free</span></div>
+      </div>
+      <div class="badge">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><small>Requires</small><span>No Experience</span></div>
+      </div>
+      <div class="badge">
+        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <div><small>Built for</small><span>Prop Firm Rules</span></div>
+      </div>
+    </div>
+
+    <!-- ============ FORM ============ -->
+    <div class="card" id="register">
+      <div class="card-head">
+        <div>
+          <h2>Save Your Free Seat Now</h2>
+          <p id="startsText">Workshop starts in:</p>
+        </div>
+        <div class="timer" aria-label="Time until the workshop starts">
+          <div id="dBox"><b id="tD">00</b><i>DAYS</i></div>
+          <div><b id="tH">00</b><i>HOURS</i></div>
+          <div><b id="tM">00</b><i>MINUTES</i></div>
+          <div><b id="tS">00</b><i>SECONDS</i></div>
+        </div>
+      </div>
+
+      <form id="optin" novalidate>
+        <div class="field"><input type="text" name="first_name" placeholder="First Name" autocomplete="given-name" required></div>
+        <div class="field"><input type="email" name="email" placeholder="Best Email Address" autocomplete="email" inputmode="email" required></div>
+        <div class="field phone">
+          <select name="country_code" aria-label="Country code">
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+49">🇩🇪 +49</option>
+            <option value="+31">🇳🇱 +31</option>
+            <option value="+41">🇨🇭 +41</option>
+            <option value="+43">🇦🇹 +43</option>
+            <option value="+33">🇫🇷 +33</option>
+            <option value="+34">🇪🇸 +34</option>
+            <option value="+39">🇮🇹 +39</option>
+            <option value="+32">🇧🇪 +32</option>
+            <option value="+46">🇸🇪 +46</option>
+            <option value="+47">🇳🇴 +47</option>
+            <option value="+45">🇩🇰 +45</option>
+            <option value="+353">🇮🇪 +353</option>
+            <option value="+61">🇦🇺 +61</option>
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+66">🇹🇭 +66</option>
+          </select>
+          <input type="tel" name="phone" placeholder="Mobile (for your reminder text)" autocomplete="tel-national" inputmode="tel">
+        </div>
+        <div class="err" id="err">Please enter your first name and a valid email.</div>
+
+        <button class="cta" type="submit">
+          <span class="l1">Yes, Save My Free Seat »</span>
+          <span class="l2">+ Get Jan’s Free Algo Setup Checklist</span>
+        </button>
+
+        <div class="proof">
+          <span class="pill-red">Seats limited</span>
+          <span><b>2,100+</b> traders already in Jan’s community</span>
+        </div>
+        <div class="lock">🔒 We respect your privacy. No spam, ever.</div>
+      </form>
+
+      <div class="thanks" id="thanks">
+        <h3 class="gold-text">You’re in! 🎉</h3>
+        <p>Check your inbox now for your workshop link. Add it to your calendar so you don’t miss the live reveal.</p>
+      </div>
+    </div>
+
+    <p class="consent">
+      By providing your information, you consent to [COMPANY NAME] (“Company”) contacting you by email, phone or text, including with automated technology, about this workshop and related offers. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out. Phone is optional and consent is not required to register or make a purchase. The workshop may be live or recorded. By submitting this form you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>, confirm you are of legal age, and acknowledge you can withdraw consent at any time.
+    </p>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU'LL SEE ============ -->
+<section class="learn">
+  <div class="k">On this free workshop</div>
+  <h3>Here’s What Jan Will Show You Live</h3>
+  <div class="list">
+    <div class="li"><div class="n">1</div><p><b>His real, third-party verified track record</b>, red months included, so you can judge it with your own eyes. No Lambos, no screenshots from last Tuesday.</p></div>
+    <div class="li"><div class="n">2</div><p><b>Why most “AI” bots blow prop accounts</b> (hint: martingale with a nicer website) and the 3 checks to spot one before you pay.</p></div>
+    <div class="li"><div class="n">3</div><p><b>How the Algo Autopilot Method is built around prop firm rules</b>, so the algo trades while you’re at work and you only risk the challenge fee.</p></div>
+    <div class="li"><div class="n">4</div><p><b>The exact setup on MetaTrader 5</b>, explained in plain words, for people who “don’t know what a pip is and don’t want to learn.”</p></div>
+    <div class="li"><div class="n">5</div><p><b>Live Q&amp;A with Jan</b>: ask him anything about the algos, the losing months and what can go wrong.</p></div>
+  </div>
+  <a href="#register" class="cta again"><span class="l1" style="font-size:21px">Save My Free Seat »</span><span class="l2">Takes 10 seconds</span></a>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>100% Free Live Workshop</span><span>Verified Track Record Shown Live</span><span>Red Months Included</span><span>Built For Prop Firm Rules</span><span>No Trading Experience Needed</span><span>Live Q&amp;A With Jan</span>
+    <span>100% Free Live Workshop</span><span>Verified Track Record Shown Live</span><span>Red Months Included</span><span>Built For Prop Firm Rules</span><span>No Trading Experience Needed</span><span>Live Q&amp;A With Jan</span>
+  </div>
+</div>
+
+<footer>
+  <div class="logo gold-text">ALGO JAN</div>
+  <div>Copyright © <span id="yr">2026</span> [COMPANY NAME]. All rights reserved.</div>
+  <div class="links"><a href="#">Privacy Policy</a>|<a href="#">Terms of Service</a>|<a href="#">Earnings Disclaimer</a>|<a href="#">Risk Disclosure</a>|<a href="#">Contact</a></div>
+  <p class="disc"><b>Risk warning:</b> Trading forex, CFDs and other leveraged products carries a high level of risk and may not be suitable for everyone. You can lose some or all of your money, including any prop firm challenge fees. Past performance, including any track record shown, does not guarantee future results. Algorithms can and do have losing months. Nothing on this page or in the workshop is financial, investment or tax advice.</p>
+  <p class="disc"><b>Earnings disclaimer:</b> Results are not typical and are not guaranteed. Passing a prop firm challenge or receiving a payout depends on market conditions, the rules of each firm, your account settings and other factors outside our control. Prop firms may change their rules or restrict automated trading at any time. This workshop is for educational purposes only.</p>
+  <p class="disc">This site is not a part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Meta, Google LLC or YouTube in any way. FACEBOOK and INSTAGRAM are trademarks of Meta Platforms, Inc. Prop firm names are trademarks of their owners and are used for identification only; no prop firm endorses this workshop.</p>
+</footer>
+
+<script>
+/* ===================== SETTINGS ===================== */
+const SETTINGS = {
+  // Webinar start time. Format: YYYY-MM-DDTHH:MM:SS with the timezone offset (+01:00 = CET/Zurich winter).
+  webinarStart: "2027-01-08T19:00:00+01:00",
+  // Text shown in the top bar and the form header
+  topbarText: "Free Live Workshop · Fri Jan 8 @ 7PM CET · Register Now",
+  startsText: "Live Workshop · Fri Jan 8 @ 7PM CET",
+  // Where the form sends leads (GoHighLevel / Zapier / Make webhook). Leave empty to test.
+  webhookUrl: "",
+  // Where to send people after they sign up (thank-you page). Leave empty to show the in-page message.
+  thankYouUrl: ""
+};
+/* ==================================================== */
+
+document.getElementById("topbarText").textContent = SETTINGS.topbarText;
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+// Countdown: days (hidden on the last day) / hours / minutes / seconds until the start time
+(function(){
+  const end = new Date(SETTINGS.webinarStart).getTime();
+  const dd = document.getElementById("tD"), dBox = document.getElementById("dBox"), h = document.getElementById("tH"), m = document.getElementById("tM"), s = document.getElementById("tS");
+  const p = n => String(n).padStart(2,"0");
+  let first = true;
+  function tick(){
+    let d = Math.max(0, Math.floor((end - Date.now())/1000));
+    if (first){ document.getElementById("startsText").textContent = d > 0 ? SETTINGS.startsText : "Workshop is live now!"; first = false; }
+    const days = Math.floor(d/86400); dBox.style.display = days ? "" : "none"; dd.textContent = p(days);
+    h.textContent = p(Math.floor(d%86400/3600)); m.textContent = p(Math.floor(d%3600/60)); s.textContent = p(d%60);
+  }
+  tick(); setInterval(tick, 1000);
+})();
+
+// Form: checks name + email, sends to the webhook, then shows thanks / redirects
+document.getElementById("optin").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const f = new FormData(this), err = document.getElementById("err");
+  const name = (f.get("first_name")||"").trim(), email = (f.get("email")||"").trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = "block"; return; }
+  err.style.display = "none";
+  const btn = this.querySelector("button"); btn.disabled = true; btn.querySelector(".l1").textContent = "Saving your seat…";
+  const phone = (f.get("phone")||"").replace(/[^\d]/g,"");
+  const data = {
+    first_name: name, email,
+    phone: phone ? f.get("country_code") + phone : "",
+    source: "algojan-workshop-optin",
+    ...Object.fromEntries(new URLSearchParams(location.search)) // keeps utm_* and fbclid
+  };
+  if (SETTINGS.webhookUrl) {
+    try { await fetch(SETTINGS.webhookUrl, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)}); } catch(_) {}
+  }
+  if (typeof fbq === "function") fbq("track","Lead");
+  if (SETTINGS.thankYouUrl) { location.href = SETTINGS.thankYouUrl; return; }
+  this.style.display = "none"; document.getElementById("thanks").style.display = "block";
+});
+</script>
+</body>
+</html>
