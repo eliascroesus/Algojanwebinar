@@ -3,484 +3,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>FREE Live Workshop with Algo Jan · The Algo Autopilot Method</title>
-<meta name="description" content="Free live workshop: how Jan uses trading algorithms to take on prop firm challenges without placing the trades himself. Verified track record shown live, red months included.">
-<meta name="theme-color" content="#0b0906">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<title>Free Live Workshop with Algo Jan | Algo Autopilot</title>
+<meta name="description" content="Free live workshop. Jan shows how he uses trading bots to go after prop firm funding, with his losing months left in.">
+<meta property="og:title" content="Free Live Workshop with Algo Jan">
+<meta property="og:description" content="How to use trading bots to go after prop firm funding while you're at work.">
+<meta property="og:image" content="assets/share.jpg">
+<meta name="theme-color" content="#0a0702">
+<link rel="icon" href="assets/jan-avatar.webp">
+<link rel="preload" href="assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/hero-phone.webp" media="(max-width:640px)">
+<link rel="preload" as="image" href="assets/hero-desktop.webp" media="(min-width:641px)">
+
+<script>
+/* ===================== SETTINGS: the only part you need to edit ===================== */
+const SETTINGS = {
+  webinarStart: "2027-01-08T19:00:00+01:00", // PLACEHOLDER DATE. Every date and the countdown on the page follow this line.
+  webinarMinutes: 90,                        // how long the workshop runs
+  webhookUrl: "",                            // where sign-ups are sent (GoHighLevel webhook)
+  thankYouUrl: "",                           // page people see after signing up (optional)
+  companyName: "[COMPANY NAME]",             // Jan's legal company name
+  privacyUrl: "#", termsUrl: "#", contactUrl: "#"
+};
+/* ==================================================================================== */
+</script>
+
 <style>
-  /* ============ COLOURS (change gold here) ============ */
-  :root{
-    --bg:#0b0906;
-    --bg-2:#14100a;
-    --panel:#17120b;
-    --line:rgba(232,190,95,.22);
-    --gold-1:#fff1c1;
-    --gold-2:#f5d27a;
-    --gold-3:#e2ad45;
-    --gold-4:#b9802a;
-    --gold-grad:linear-gradient(180deg,#fff3c9 0%,#f5d27a 35%,#e2ad45 70%,#b9802a 100%);
-    --text:#f6efe2;
-    --muted:#b6a98f;
-    --red:#e5373f;
-    --green:#2ad17b;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-    color:var(--text);background:var(--bg);line-height:1.45;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
-  a{color:inherit}
-  .display{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.03em}
-  .gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@font-face{font-family:"Mona Sans";src:url(assets/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url(assets/mona-italic.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:italic;font-display:swap}
+:root{--gold:#f0bf52;--gold-lt:#ffe6a3;--ink:#1b1204;--metal:linear-gradient(180deg,#fff3cd,#f3cd72 45%,#d79a35);--soft:#c9bda5}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:"Mona Sans",system-ui,sans-serif;color:#fff;background:#060401;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wide{font-stretch:118%}
 
-  /* ============ TOP BAR ============ */
-  .topbar{
-    position:sticky;top:0;z-index:50;
-    background:linear-gradient(90deg,#1a1309,#2a1e0c 50%,#1a1309);
-    border-bottom:1px solid var(--line);
-    text-align:center;padding:9px 12px;
-    font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;
-  }
-  .topbar .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgba(229,55,63,.7);animation:pulse 1.6s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,55,63,.6)}70%{box-shadow:0 0 0 9px rgba(229,55,63,0)}100%{box-shadow:0 0 0 0 rgba(229,55,63,0)}}
+.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding:6px 14px;background:#0a0702;border-bottom:1px solid rgba(240,191,82,.35);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;text-align:center}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#f0202f;animation:p 1.8s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(240,32,47,.7)}80%,100%{box-shadow:0 0 0 9px rgba(240,32,47,0)}}
 
-  /* ============ HERO ============ */
-  .hero{
-    position:relative;
-    background:
-      radial-gradient(900px 420px at 50% 0%,rgba(226,173,69,.28),transparent 65%),
-      radial-gradient(600px 300px at 50% 40%,rgba(185,128,42,.12),transparent 70%),
-      linear-gradient(180deg,#110d07 0%,var(--bg) 60%);
-    padding:18px 16px 56px;
-  }
-  .wrap{max-width:720px;margin:0 auto;position:relative}
+.top{background:radial-gradient(900px 520px at 50% 0,rgba(160,102,22,.34),transparent 72%),linear-gradient(180deg,#060401 0,#0b0702 45%,#3a2608 100%);padding:4px 16px 56px}
+.art{display:block;width:min(620px,100%);aspect-ratio:1200/470;margin:0 auto}
+.art img{display:block;width:100%;height:100%}
 
-  /* hero visual */
-  .visual{position:relative;height:250px;margin:0 auto 6px;max-width:760px}
-  .portrait{
-    position:absolute;left:50%;top:0;transform:translateX(-50%);
-    width:190px;height:190px;border-radius:50%;
-    background:radial-gradient(circle at 50% 35%,#3a2a12,#120d06 70%);
-    border:2px solid rgba(245,210,122,.55);
-    box-shadow:0 0 60px rgba(226,173,69,.35),inset 0 0 30px rgba(0,0,0,.6);
-    overflow:hidden;display:flex;align-items:center;justify-content:center;
-  }
-  .portrait img{width:100%;height:100%;object-fit:cover}
-  .portrait .mono{font-family:"Plus Jakarta Sans";font-weight:800;font-size:64px}
-  .wordmark{
-    position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
-    text-align:center;white-space:nowrap;
-    filter:drop-shadow(0 4px 14px rgba(0,0,0,.9));
-  }
-  .wordmark .big{display:block;padding:0 .12em 0 .04em;font-family:"Plus Jakarta Sans";font-weight:800;font-size:44px;line-height:.9;letter-spacing:-.02em;font-style:italic;text-transform:uppercase}
-  .wordmark .small{display:block;font-size:11px;letter-spacing:.55em;font-weight:700;color:var(--gold-2);margin-top:6px;padding-left:.55em}
+.host{position:relative;display:flex;align-items:center;gap:9px;width:max-content;margin:-4px auto 14px;padding:5px 15px 5px 6px;border-radius:99px;background:var(--metal);color:var(--ink);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 0 28px rgba(240,180,70,.35)}
+.host img{width:28px;height:28px;border-radius:50%}
+.host span{padding-left:10px;border-left:1px solid rgba(27,18,4,.35);font-weight:650;display:flex;align-items:center;gap:6px}
 
-  .float{
-    position:absolute;width:170px;padding:10px 12px;border-radius:12px;
-    background:linear-gradient(180deg,rgba(40,30,15,.92),rgba(20,15,8,.92));
-    border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.55);
-    font-size:11px;color:var(--muted);
-  }
-  .float b{color:var(--text);font-size:12px;display:block}
-  .float .tick{color:var(--green);font-weight:700}
-  .float .row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-  .float.f1{left:0;top:18px;transform:rotate(-5deg)}
-  .float.f2{left:24px;top:128px;transform:rotate(-2deg)}
-  .float.f3{right:0;top:12px;transform:rotate(5deg)}
-  .float.f4{right:24px;top:124px;transform:rotate(3deg)}
-  .spark{width:100%;height:34px;margin-top:6px}
+h1{max-width:880px;margin:0 auto;text-align:center;text-wrap:balance;font-size:35px;font-weight:850;font-stretch:116%;line-height:1.1;letter-spacing:-.022em}
+h1 em{font-weight:500}
+h1 b{font-weight:inherit;background:linear-gradient(180deg,#fff0c0,#f4c65c 55%,#dc9d35);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 u{text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none}
+.sub{margin:12px auto 0;text-align:center;text-wrap:balance;font-size:19px;color:#ddd3c0}
+.sub b{color:#fff}
+.not{margin-top:4px;text-align:center;font-size:13px;color:#ff8178}
 
-  .host{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    width:max-content;max-width:100%;margin:6px auto 16px;
-    padding:7px 14px 7px 7px;border-radius:999px;
-    background:linear-gradient(180deg,#fff1c1,#e8bb5c);color:#1a1206;
-    font-weight:800;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;
-    box-shadow:0 0 24px rgba(226,173,69,.35);
-  }
-  .host .av{width:26px;height:26px;border-radius:50%;background:#1a1206;color:var(--gold-2);display:flex;align-items:center;justify-content:center;font-size:12px;overflow:hidden}
-  .host .av img{width:100%;height:100%;object-fit:cover}
-  .host .sep{width:1px;height:14px;background:rgba(26,18,6,.35)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:620px;margin:16px auto 0;padding:0;list-style:none}
+.facts li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(18,12,3,.8);border:1px solid rgba(240,191,82,.28);font-size:16px;font-weight:750;line-height:1.2}
+.facts svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:var(--metal);color:var(--ink)}
+.facts small{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}
 
-  h1{
-    text-align:center;font-weight:800;font-size:44px;line-height:1.08;margin:0 auto 14px;max-width:860px;
-  }
-  h1 .q{font-style:italic;font-weight:700}
-  h1 u{text-decoration:underline;text-decoration-color:var(--gold-3);text-decoration-thickness:4px;text-underline-offset:6px}
-  .sub{text-align:center;font-size:19px;color:#e9dfcc;max-width:640px;margin:0 auto 22px}
-  .sub b{color:#fff}
+/* ticket */
+.ticket{max-width:620px;margin:16px auto 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(255,214,122,.6),0 0 70px rgba(240,170,50,.3),0 30px 60px rgba(0,0,0,.5);scroll-margin-top:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px 14px;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#46310f,#1a1104);border-bottom:3px dashed #fff}
+.head h2{font-size:21px;font-weight:850;font-stretch:110%;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase}
+.head p{margin-top:4px;font-size:13.5px;font-weight:750;color:var(--gold-lt)}
+.clock{display:flex;gap:5px}
+.clock div{width:54px;padding:6px 0 5px;border-radius:9px;background:var(--metal);color:var(--ink);text-align:center;box-shadow:inset 0 1px 0 #fff}
+.clock b{display:block;font-size:22px;font-weight:850;font-stretch:112%;line-height:1}
+.clock small{display:block;margin-top:3px;font-size:10px;font-weight:750;line-height:1}
+form{padding:16px 18px 18px}
+.in{display:block;width:100%;height:54px;margin-bottom:10px;padding:0 17px;border:1px solid #cfc6b4;border-radius:10px;background:#fcfbf8;color:#1b1204;font:550 17px "Mona Sans",sans-serif}
+.in::placeholder{color:#716857;opacity:1}
+.in:focus,select:focus{outline:3px solid rgba(240,180,60,.55);outline-offset:0;border-color:#b77d1f}
+.in[aria-invalid=true]{border-color:#cf2230;background:#fff5f4}
+.tel{display:flex}
+.tel select{flex:none;width:104px;height:54px;padding:0 24px 0 12px;border:1px solid #cfc6b4;border-right:0;border-radius:10px 0 0 10px;font:650 16px "Mona Sans",sans-serif;color:#1b1204;-webkit-appearance:none;appearance:none;background:#f3eee2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23443' fill='none' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center}
+.tel .in{border-radius:0 10px 10px 0;min-width:0}
+.err{margin:0 0 10px;color:#b3131f;font-size:15px;font-weight:650}
+.go{display:block;width:100%;padding:15px 10px 14px;border:0;border-radius:12px;cursor:pointer;text-align:center;text-decoration:none;color:#fff;font-family:inherit;background:linear-gradient(180deg,#2fca61,#14944a 60%,#0e7f40);box-shadow:0 0 0 3px rgba(40,190,90,.22),0 10px 24px rgba(15,120,60,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:filter .15s,transform .15s}
+.go:hover{filter:brightness(1.07)}.go:active{transform:translateY(2px)}.go:focus-visible{outline:3px solid #111;outline-offset:3px}
+.go[disabled]{opacity:.75;cursor:wait}
+.go strong{display:block;font-size:27px;font-weight:900;font-stretch:108%;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,60,25,.4)}
+.go span{display:block;margin-top:3px;font-size:14px;font-weight:650}
+.crew{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;color:#4b4232;font-size:15px}
+.crew b{color:#1b1204}.crew svg{color:#17994d;flex:none}
+.done{padding:34px 24px;text-align:center;color:#1b1204}
+.done h3{font-size:27px;font-weight:850;font-stretch:110%;line-height:1.15}
+.done p{margin:10px auto 0;max-width:420px;color:#4b4232;font-size:17px}
+.done .test{margin-top:16px;padding:10px;border-radius:8px;background:#fff0ce;color:#6b4300;font-size:14px;font-weight:650}
+.xs{font-style:inherit}
+[hidden]{display:none!important}
+.fine{max-width:600px;margin:18px auto 0;text-align:center;font-size:12px;line-height:1.5;color:#b9ad95}
 
-  .badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px;margin:0 auto 22px}
-  .badge{
-    display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;
-    background:rgba(255,255,255,.03);border:1px solid var(--line);
-  }
-  .badge .ic{flex:0 0 32px;height:32px;border-radius:50%;background:rgba(245,210,122,.12);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold-2)}
-  .badge small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--gold-3);text-transform:uppercase}
-  .badge span{font-weight:800;font-size:15px;font-family:"Plus Jakarta Sans"}
+.see{padding:54px 16px 58px;background:#0c0803}
+.see h2{text-align:center;text-wrap:balance;font-size:32px;font-weight:850;font-stretch:114%;line-height:1.12;letter-spacing:-.02em}
+.see ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:980px;margin:30px auto 34px;padding:0;list-style:none}
+.see li{padding-top:16px;border-top:3px solid var(--gold);color:var(--soft);font-size:16.5px}
+.see li b{display:block;margin-bottom:6px;color:#fff;font-size:20px;font-weight:800;font-stretch:108%;line-height:1.2}
+.see .go{max-width:440px;margin:0 auto}
 
-  /* ============ FORM CARD ============ */
-  .card{
-    max-width:620px;margin:0 auto;border-radius:18px;overflow:hidden;
-    background:linear-gradient(180deg,#22190c,#15100a);
-    border:1px solid rgba(245,210,122,.4);
-    box-shadow:0 0 0 1px rgba(0,0,0,.4),0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(226,173,69,.18);
-  }
-  .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px dashed rgba(245,210,122,.35)}
-  .card-head h2{font-family:"Plus Jakarta Sans";font-weight:800;font-size:21px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em}
-  .card-head p{font-weight:800;font-size:12.5px;color:var(--gold-2);text-transform:uppercase;letter-spacing:.04em;margin-top:3px}
-  .timer{display:flex;gap:6px}
-  .timer div{
-    width:56px;padding:6px 0 4px;border-radius:9px;text-align:center;
-    background:var(--gold-grad);color:#1a1206;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);
-  }
-  .timer b{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:22px;line-height:1}
-  .timer i{display:block;font-style:normal;font-size:8.5px;font-weight:800;letter-spacing:.08em;margin-top:2px}
+.tick{overflow:hidden;background:var(--metal);color:var(--ink)}
+.tick div{display:flex;width:max-content;animation:t 46s linear infinite}
+.tick span{padding:13px 0 13px 26px;font-size:15px;font-weight:800;white-space:nowrap}
+.tick span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:26px;background:var(--ink);transform:rotate(45deg) translateY(-2px);opacity:.55}
+@keyframes t{to{transform:translateX(-50%)}}
 
-  form{padding:18px}
-  .field{margin-bottom:11px}
-  .field input,.phone select{
-    width:100%;height:54px;border-radius:10px;border:1px solid #d9cfbd;background:#fff;color:#16110a;
-    font:500 16px Inter,sans-serif;padding:0 16px;outline:none;transition:border-color .15s,box-shadow .15s;
-  }
-  .field input:focus,.phone select:focus{border-color:var(--gold-3);box-shadow:0 0 0 3px rgba(226,173,69,.35)}
-  .field input::placeholder{color:#8a8172}
-  .phone{display:flex;gap:0}
-  .phone select{width:110px;flex:0 0 110px;border-radius:10px 0 0 10px;border-right:0;padding:0 8px 0 12px;font-size:15px;appearance:none;-webkit-appearance:none;background:#f6f1e7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23555' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
-  .phone input{border-radius:0 10px 10px 0}
-  .err{display:none;color:#ff8a8a;font-size:13px;margin:-4px 0 10px 2px}
+footer{padding:44px 18px 60px;background:#000;text-align:center;font-size:13.5px;line-height:1.6;color:#a0967f}
+footer .logo{font-size:30px;font-weight:900;font-stretch:125%;letter-spacing:-.03em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer nav{margin:12px 0 20px;display:flex;justify-content:center;gap:22px;color:#fff;font-weight:650}
+footer p{max-width:900px;margin:12px auto 0}
 
-  .cta{
-    width:100%;border:0;cursor:pointer;border-radius:12px;margin-top:6px;
-    padding:16px 14px 13px;color:#1a1206;text-align:center;
-    background:var(--gold-grad);
-    box-shadow:0 0 0 2px rgba(255,241,193,.35),0 10px 30px rgba(226,173,69,.45),inset 0 -3px 0 rgba(0,0,0,.18);
-    transition:transform .12s,filter .12s;animation:glow 2.4s ease-in-out infinite;
-  }
-  .cta:hover{filter:brightness(1.06);transform:translateY(-1px)}
-  .cta:active{transform:translateY(1px)}
-  .cta .l1{display:block;font-family:"Plus Jakarta Sans";font-weight:800;font-size:27px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
-  .cta .l2{display:block;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:5px;opacity:.8}
-  @keyframes glow{0%,100%{box-shadow:0 0 0 2px rgba(255,241,193,.35),0 10px 30px rgba(226,173,69,.35),inset 0 -3px 0 rgba(0,0,0,.18)}50%{box-shadow:0 0 0 2px rgba(255,241,193,.55),0 10px 44px rgba(226,173,69,.7),inset 0 -3px 0 rgba(0,0,0,.18)}}
-
-  .proof{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--muted)}
-  .pill-red{background:var(--red);color:#fff;font-weight:800;font-size:11.5px;letter-spacing:.05em;padding:5px 10px;border-radius:999px;text-transform:uppercase}
-  .pill-red::before{content:"";display:inline-block;width:6px;height:6px;background:#fff;border-radius:50%;margin-right:6px;vertical-align:1px}
-  .proof b{color:var(--text)}
-  .lock{text-align:center;font-size:12.5px;color:var(--muted);margin-top:12px}
-
-  .thanks{display:none;padding:28px 20px;text-align:center}
-  .thanks h3{font-family:"Plus Jakarta Sans";font-size:26px;margin-bottom:8px}
-  .thanks p{color:var(--muted)}
-
-  .consent{max-width:620px;margin:18px auto 0;font-size:10.5px;line-height:1.5;color:#8d8371;text-align:center}
-  .consent a{color:#c9bda6}
-
-  /* ============ WHAT YOU'LL SEE ============ */
-  .learn{padding:46px 16px 40px;background:var(--bg-2);border-top:1px solid var(--line)}
-  .learn h3{text-align:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:28px;margin-bottom:6px}
-  .learn .k{text-align:center;color:var(--gold-3);font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
-  .list{max-width:640px;margin:22px auto 0;display:grid;gap:10px}
-  .li{display:flex;gap:12px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
-  .li .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold-grad);color:#1a1206;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
-  .li p{font-size:15.5px;color:#e9dfcc}
-  .li p b{color:#fff}
-  .again{display:block;max-width:420px;margin:26px auto 0;text-decoration:none}
-
-  /* ============ TICKER ============ */
-  .ticker{overflow:hidden;background:var(--gold-grad);color:#1a1206;border-top:1px solid #fff3c9;border-bottom:1px solid #8a5f1f}
-  .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
-  .track span{white-space:nowrap;padding:11px 18px;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
-  .track span::after{content:"◆";margin-left:36px;opacity:.6}
-  @keyframes scroll{to{transform:translateX(-50%)}}
-
-  /* ============ FOOTER ============ */
-  footer{background:#000;padding:40px 18px 50px;color:#8d8371;font-size:12.5px;text-align:center}
-  .logo{font-family:"Plus Jakarta Sans";font-weight:800;font-size:26px;letter-spacing:-.02em;margin-bottom:14px}
-  footer .links{margin:14px 0 22px;font-weight:600;color:#d8ccb5}
-  footer .links a{text-decoration:none;margin:0 6px}
-  footer .disc{max-width:980px;margin:0 auto 14px;line-height:1.6}
-
-  /* ============ MOBILE ============ */
-  @media (max-width:760px){
-    .float{display:none}
-    .visual{height:118px;margin-bottom:0}
-    .portrait{width:92px;height:92px}
-    .portrait .mono{font-size:40px}
-    .wordmark .big{font-size:26px}
-    .wordmark .small{font-size:9px;margin-top:4px}
-    .wordmark{bottom:0}
-  }
-  @media (max-width:560px){
-    .topbar{font-size:10.5px;padding:7px 8px;letter-spacing:.02em}
-    .hero{padding:12px 12px 40px}
-    .host{font-size:11px;margin:6px auto 12px}
-    h1{font-size:24px;line-height:1.14;margin-bottom:8px}
-    h1 u{text-decoration-thickness:3px;text-underline-offset:4px}
-    .host .hide-sm{display:none}
-    .sub{font-size:14.5px;margin-bottom:14px}
-    .badges{gap:6px;margin-bottom:16px}
-    .badge{flex-direction:column;text-align:center;gap:5px;padding:9px 4px}
-    .badge .ic{flex-basis:auto;width:26px;height:26px}
-    .badge small{font-size:8.5px;letter-spacing:.08em}
-    .badge span{font-size:12.5px}
-    .card-head{padding:13px 14px;flex-wrap:wrap}
-    .card-head h2{font-size:18px}
-    .card-head p{font-size:11px}
-    .timer div{width:44px}
-    .timer b{font-size:19px}
-    form{padding:14px}
-    .field input,.phone select{height:52px}
-    .cta .l1{font-size:22px}
-    .cta .l2{font-size:10.5px}
-    .learn h3{font-size:23px}
-    .badges{display:none}
-    h1 u{text-decoration:none}
-    .card-head{justify-content:center;text-align:center;gap:8px;padding:11px 10px}
-    .card-head h2{font-size:17px}
-    .timer{gap:5px}
-    .timer div{width:52px;padding:5px 0 3px}
-    .timer b{font-size:18px}
-    .timer i{font-size:7.5px;letter-spacing:.04em}
-    .visual{height:104px}
-    .portrait{width:80px;height:80px}
-    .wordmark .big{font-size:23px}
-  }
-  @media (max-width:380px){
-    h1{font-size:22px}
-    .card-head{justify-content:center;text-align:center}
-  }
-  @media (prefers-reduced-motion:reduce){.track,.cta,.topbar .dot{animation:none}}
+@media(max-width:640px){
+  .bar{font-size:12px;min-height:32px;padding:5px 8px;gap:7px;letter-spacing:0}
+  .top{padding:0 12px 40px}
+  .art{width:334px;max-width:100%;aspect-ratio:780/470}
+  .host{font-size:11.5px;margin:-6px auto 9px;padding:3px 12px 3px 4px}.host img{width:24px;height:24px}
+  h1{font-size:22.5px;line-height:1.12;font-stretch:108%}
+  h1 u{text-decoration-thickness:2px;text-underline-offset:3px}
+  .sub{font-size:15px;line-height:1.35;margin-top:7px}
+  .not{font-size:12px;margin-top:2px}
+  .facts,.xs{display:none}
+  .ticket{margin-top:10px;border-radius:15px}
+  .head{padding:9px 11px 10px;border-radius:14px 14px 0 0;gap:6px}
+  .head h2{font-size:17px}.head p{font-size:11.5px;margin-top:2px}
+  .clock{gap:3px}.clock div{width:38px;padding:5px 0 4px;border-radius:7px}.clock b{font-size:16px}.clock small{font-size:9px}
+  form{padding:10px 11px 13px}
+  .in,.tel select{height:48px}.in{margin-bottom:7px;padding:0 14px;font-size:16px}.tel select{width:96px}
+  .go{padding:12px 8px}.go strong{font-size:23px}.go span{font-size:13px}
+  .crew{font-size:14px;margin-top:11px}
+  .see{padding:40px 18px 44px}.see h2{font-size:25px}.see ul{grid-template-columns:1fr;gap:22px;margin:24px auto 28px}
+  footer nav{flex-wrap:wrap}
+}
+@media(max-width:350px){.bar{font-size:10.5px}.host{font-size:10px;gap:6px}.host span{padding-left:6px}h1{font-size:20px}.head{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){.tick div,.dot{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- ============================================================
-     EDIT THESE BEFORE GOING LIVE (search for "SETTINGS" in the script at the bottom too)
-     - Webinar date/time
-     - Form destination (GoHighLevel / Zapier webhook URL)
-     - Company name in the consent text + footer
-     - Jan's photo: put a file at assets/jan.png
-     ============================================================ -->
+<div class="bar wide"><i class="dot"></i><span id="barText">100% free live workshop</span></div>
 
-<div class="topbar"><span class="dot"></span><span id="topbarText">100% Free Live Workshop · Register Now To Claim Your Spot!</span></div>
+<main>
+<section class="top">
+  <picture class="art">
+    <source media="(max-width:640px)" srcset="assets/hero-phone.webp">
+    <img src="assets/hero-desktop.webp" width="1200" height="470" alt="Jan, host of the Algo Autopilot live workshop. Cards show: $100K challenge passed, verification passed, prop firm payout received, and October 2026 down 10 percent.">
+  </picture>
 
-<section class="hero">
-  <div class="wrap" style="max-width:820px">
+  <div class="host"><img src="assets/jan-avatar.webp" alt="">Hosted by Algo Jan
+    <span>13K+ followers <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="m12 1 3 2.4 3.8-.3 1 3.7 3.1 2.2L21.5 12l1.4 3.5-3.1 2.2-1 3.7-3.8-.3L12 23l-3-2.4-3.8.3-1-3.7-3.1-2.200L2.5 12 1.1 8.500l3.1-2.2 1-3.7 3.8.3z"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div>
 
-    <!-- HERO VISUAL: Jan's photo in the middle, proof cards around it -->
-    <div class="visual" aria-hidden="true">
-      <div class="float f1">
-        <b>Prop Challenge · Phase 1</b>
-        <div class="row"><span>Status</span><span class="tick">✓ Passed</span></div>
-        <div class="row"><span>Trades placed by hand</span><span style="color:var(--gold-2);font-weight:700">0</span></div>
-      </div>
-      <div class="float f2">
-        <b>Verified track record</b>
-        <svg class="spark" viewBox="0 0 160 34" preserveAspectRatio="none"><polyline fill="none" stroke="#e2ad45" stroke-width="2" points="0,30 14,27 26,28 40,22 52,24 66,18 78,20 92,14 104,17 118,11 130,13 144,7 160,4"/></svg>
-        <div class="row"><span>Red months</span><span style="color:#ff8a8a;font-weight:700">still shown</span></div>
-      </div>
-      <div class="float f3">
-        <b>Verification</b>
-        <div class="row"><span>Status</span><span class="tick">✓ Passed</span></div>
-        <div class="row"><span>Hours watching charts</span><span style="color:var(--gold-2);font-weight:700">0</span></div>
-      </div>
-      <div class="float f4">
-        <b>Algo running · live</b>
-        <div class="row"><span>MetaTrader 5</span><span class="tick">● On</span></div>
-        <div class="row"><span>You</span><span style="color:var(--gold-2);font-weight:700">at work</span></div>
-      </div>
+  <h1>“<em>Jan Reveals:</em> The <b>SIMPLEST</b> Way To Use Trading Bots To <b>Get FUNDED</b> While You’re At Work, Using <u>The ‘Algo Autopilot’ Method</u>”</h1>
+  <p class="sub">…Even If You’ve <b>Failed Every Challenge</b> Or <b>Never Placed A Trade!</b></p>
+  <p class="not">*Funding, payouts and results are NOT guaranteed</p>
 
-      <div class="portrait">
-        <img src="assets/jan.png" alt="" onerror="this.remove()">
-        <span class="mono gold-text">J</span>
-      </div>
-      <div class="wordmark">
-        <span class="big gold-text">Algo Autopilot</span>
-        <span class="small">LIVE WORKSHOP</span>
+  <ul class="facts">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6zM14 6v12"/></svg><div><small>Cost to attend</small>100% Free</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.5 8-8 9.500C7.5 20 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5"/></svg><div><small>Requires</small>No Experience</div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 8h14v11H5zM12 8V4M9 13v1.500M15 13v1.500M2 12v4M22 12v4"/></svg><div><small>Runs on</small>MetaTrader 5</div></li>
+  </ul>
+
+  <div class="ticket" id="register">
+    <div class="head">
+      <div><h2>Save your <i class="xs">free </i>seat</h2><p id="when">Live online workshop</p></div>
+      <div class="clock" id="clock" role="timer" aria-label="Time until the workshop starts">
+        <div data-u="d"><b>00</b><small>DAYS</small></div><div data-u="h"><b>00</b><small>HRS</small></div><div data-u="m"><b>00</b><small>MIN</small></div><div data-u="s"><b>00</b><small>SEC</small></div>
       </div>
     </div>
-
-    <div class="host">
-      <span class="av"><img src="assets/jan.png" alt="" onerror="this.remove()">J</span>
-      Hosted by Algo Jan <span class="sep"></span> <span>🇨🇭 Verified<span class="hide-sm"> Track Record</span></span>
-    </div>
-
-    <h1 class="display">
-      <span class="q">“Swiss Algo Trader Reveals:</span> The <span class="gold-text">Simplest Way</span> To Get <span class="gold-text">Funded By A Prop Firm</span> Without Placing A Single Trade Yourself, Using <u>The ‘Algo Autopilot’ Method</u>…”
-    </h1>
-    <p class="sub">…Even If You’ve <b>Failed Challenges Before</b>, Work A Full-Time Job, Or <b>Have Never Traded In Your Life!</b></p>
-
-    <div class="badges">
-      <div class="badge">
-        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6"/></svg></div>
-        <div><small>Cost to attend</small><span>100% Free</span></div>
+    <form id="form" novalidate>
+      <input class="in" name="first_name" placeholder="Your First Name" aria-label="Your first name" autocomplete="given-name" required>
+      <input class="in" name="email" type="email" placeholder="Your Best Email" aria-label="Your best email" autocomplete="email" autocapitalize="off" required>
+      <div class="tel">
+        <select name="country" aria-label="Country code"></select>
+        <input class="in" name="phone" type="tel" placeholder="Mobile (optional)" aria-label="Mobile number, optional" autocomplete="tel-national">
       </div>
-      <div class="badge">
-        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-        <div><small>Requires</small><span>No Experience</span></div>
-      </div>
-      <div class="badge">
-        <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
-        <div><small>Built for</small><span>Prop Firm Rules</span></div>
-      </div>
-    </div>
-
-    <!-- ============ FORM ============ -->
-    <div class="card" id="register">
-      <div class="card-head">
-        <div>
-          <h2>Save Your Free Seat Now</h2>
-          <p id="startsText">Workshop starts in:</p>
-        </div>
-        <div class="timer" aria-label="Time until the workshop starts">
-          <div id="dBox"><b id="tD">00</b><i>DAYS</i></div>
-          <div><b id="tH">00</b><i>HOURS</i></div>
-          <div><b id="tM">00</b><i>MINUTES</i></div>
-          <div><b id="tS">00</b><i>SECONDS</i></div>
-        </div>
-      </div>
-
-      <form id="optin" novalidate>
-        <div class="field"><input type="text" name="first_name" placeholder="First Name" autocomplete="given-name" required></div>
-        <div class="field"><input type="email" name="email" placeholder="Best Email Address" autocomplete="email" inputmode="email" required></div>
-        <div class="field phone">
-          <select name="country_code" aria-label="Country code">
-            <option value="+44">🇬🇧 +44</option>
-            <option value="+1">🇺🇸 +1</option>
-            <option value="+49">🇩🇪 +49</option>
-            <option value="+31">🇳🇱 +31</option>
-            <option value="+41">🇨🇭 +41</option>
-            <option value="+43">🇦🇹 +43</option>
-            <option value="+33">🇫🇷 +33</option>
-            <option value="+34">🇪🇸 +34</option>
-            <option value="+39">🇮🇹 +39</option>
-            <option value="+32">🇧🇪 +32</option>
-            <option value="+46">🇸🇪 +46</option>
-            <option value="+47">🇳🇴 +47</option>
-            <option value="+45">🇩🇰 +45</option>
-            <option value="+353">🇮🇪 +353</option>
-            <option value="+61">🇦🇺 +61</option>
-            <option value="+971">🇦🇪 +971</option>
-            <option value="+66">🇹🇭 +66</option>
-          </select>
-          <input type="tel" name="phone" placeholder="Mobile (for your reminder text)" autocomplete="tel-national" inputmode="tel">
-        </div>
-        <div class="err" id="err">Please enter your first name and a valid email.</div>
-
-        <button class="cta" type="submit">
-          <span class="l1">Yes, Save My Free Seat »</span>
-          <span class="l2">+ Get Jan’s Free Algo Setup Checklist</span>
-        </button>
-
-        <div class="proof">
-          <span class="pill-red">Seats limited</span>
-          <span><b>2,100+</b> traders already in Jan’s community</span>
-        </div>
-        <div class="lock">🔒 We respect your privacy. No spam, ever.</div>
-      </form>
-
-      <div class="thanks" id="thanks">
-        <h3 class="gold-text">You’re in! 🎉</h3>
-        <p>Check your inbox now for your workshop link. Add it to your calendar so you don’t miss the live reveal.</p>
-      </div>
-    </div>
-
-    <p class="consent">
-      By providing your information, you consent to [COMPANY NAME] (“Company”) contacting you by email, phone or text, including with automated technology, about this workshop and related offers. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out. Phone is optional and consent is not required to register or make a purchase. The workshop may be live or recorded. By submitting this form you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Service</a>, confirm you are of legal age, and acknowledge you can withdraw consent at any time.
-    </p>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="go"><strong>Yes, save my seat! »</strong><span>+ get Jan’s 56-page algo trading ebook free</span></button>
+      <div class="crew"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1 21c0-5 3.5-8 8-8s8 3 8 8zM16 12a4 4 0 0 0 0-8c2 2.5 2 5.5 0 8zm2 1.500c1.5 1.7 2 4.5 2 7.500h3c0-4-1.5-6.5-5-7.500z"/></svg><span><b>2,300+ members</b> in Jan’s free community</span></div>
+    </form>
+    <div class="done" id="done" tabindex="-1" hidden><h3>You’re in, <span id="doneName"></span>!</h3><p>Your workshop link is on its way to your inbox. Can’t see it? Check your spam folder.</p><p id="doneWhen"></p><p class="test" id="test" hidden>Test mode: this sign-up was not saved. Add the webhook link in SETTINGS before sharing the page.</p></div>
   </div>
+
+  <p class="fine">By registering you agree that <span class="co"></span> may email you about this workshop and related offers. If you add your number, you also agree to calls and texts about them, including automated ones. Your number is optional and never required to register or buy. Message and data rates may apply. Reply STOP to opt out. See our <a class="lp" href="#">Privacy Policy</a> and <a class="lt" href="#">Terms</a>.</p>
 </section>
 
-<!-- ============ WHAT YOU'LL SEE ============ -->
-<section class="learn">
-  <div class="k">On this free workshop</div>
-  <h3>Here’s What Jan Will Show You Live</h3>
-  <div class="list">
-    <div class="li"><div class="n">1</div><p><b>His real, third-party verified track record</b>, red months included, so you can judge it with your own eyes. No Lambos, no screenshots from last Tuesday.</p></div>
-    <div class="li"><div class="n">2</div><p><b>Why most “AI” bots blow prop accounts</b> (hint: martingale with a nicer website) and the 3 checks to spot one before you pay.</p></div>
-    <div class="li"><div class="n">3</div><p><b>How the Algo Autopilot Method is built around prop firm rules</b>, so the algo trades while you’re at work and you only risk the challenge fee.</p></div>
-    <div class="li"><div class="n">4</div><p><b>The exact setup on MetaTrader 5</b>, explained in plain words, for people who “don’t know what a pip is and don’t want to learn.”</p></div>
-    <div class="li"><div class="n">5</div><p><b>Live Q&amp;A with Jan</b>: ask him anything about the algos, the losing months and what can go wrong.</p></div>
-  </div>
-  <a href="#register" class="cta again"><span class="l1" style="font-size:21px">Save My Free Seat »</span><span class="l2">Takes 10 seconds</span></a>
+<section class="see">
+  <h2>What Jan will show you live</h2>
+  <ul>
+    <li><b>His real results, losses included</b>The good months and the bad ones, including October’s −10%. No rented Lambo.</li>
+    <li><b>Why most bots blow accounts</b>How to spot a risky bot before it costs you another challenge fee.</li>
+    <li><b>How a bot gets set up</b>What it looks like running on MetaTrader 5, explained in plain English.</li>
+  </ul>
+  <a class="go" href="#register"><strong>Save my free seat »</strong></a>
 </section>
+</main>
 
-<div class="ticker" aria-hidden="true">
-  <div class="track">
-    <span>100% Free Live Workshop</span><span>Verified Track Record Shown Live</span><span>Red Months Included</span><span>Built For Prop Firm Rules</span><span>No Trading Experience Needed</span><span>Live Q&amp;A With Jan</span>
-    <span>100% Free Live Workshop</span><span>Verified Track Record Shown Live</span><span>Red Months Included</span><span>Built For Prop Firm Rules</span><span>No Trading Experience Needed</span><span>Live Q&amp;A With Jan</span>
-  </div>
-</div>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
 <footer>
-  <div class="logo gold-text">ALGO JAN</div>
-  <div>Copyright © <span id="yr">2026</span> [COMPANY NAME]. All rights reserved.</div>
-  <div class="links"><a href="#">Privacy Policy</a>|<a href="#">Terms of Service</a>|<a href="#">Earnings Disclaimer</a>|<a href="#">Risk Disclosure</a>|<a href="#">Contact</a></div>
-  <p class="disc"><b>Risk warning:</b> Trading forex, CFDs and other leveraged products carries a high level of risk and may not be suitable for everyone. You can lose some or all of your money, including any prop firm challenge fees. Past performance, including any track record shown, does not guarantee future results. Algorithms can and do have losing months. Nothing on this page or in the workshop is financial, investment or tax advice.</p>
-  <p class="disc"><b>Earnings disclaimer:</b> Results are not typical and are not guaranteed. Passing a prop firm challenge or receiving a payout depends on market conditions, the rules of each firm, your account settings and other factors outside our control. Prop firms may change their rules or restrict automated trading at any time. This workshop is for educational purposes only.</p>
-  <p class="disc">This site is not a part of the Facebook website or Meta Platforms, Inc., and is not endorsed by Meta, Google LLC or YouTube in any way. FACEBOOK and INSTAGRAM are trademarks of Meta Platforms, Inc. Prop firm names are trademarks of their owners and are used for identification only; no prop firm endorses this workshop.</p>
+  <div class="logo">ALGO JAN</div>
+  <nav><a class="lp" href="#">Privacy Policy</a><a class="lt" href="#">Terms of Service</a><a class="lc" href="#">Contact</a></nav>
+  <div>© <span id="yr"></span> <span class="co"></span>. All rights reserved.</div>
+  <p>Trading forex, CFDs and futures is high risk and you can lose all the money you put in, including prop firm challenge fees. Jan’s results are his own and are not typical. He has had losing months and has lost trading accounts. Past performance does not guarantee future results, and trading bots can and do lose money.</p>
+  <p>Prop firm challenges and funded accounts are generally simulated. Passing one or receiving a payout depends on the market and on each firm’s rules, which may restrict automated trading. This workshop is education only, not financial advice.</p>
+  <p>This site is not part of, or endorsed by, Meta Platforms, Inc., Google LLC, YouTube, MetaQuotes or any prop firm.</p>
 </footer>
 
 <script>
-/* ===================== SETTINGS ===================== */
-const SETTINGS = {
-  // Webinar start time. Format: YYYY-MM-DDTHH:MM:SS with the timezone offset (+01:00 = CET/Zurich winter).
-  webinarStart: "2027-01-08T19:00:00+01:00",
-  // Text shown in the top bar and the form header
-  topbarText: "Free Live Workshop · Fri Jan 8 @ 7PM CET · Register Now",
-  startsText: "Live Workshop · Fri Jan 8 @ 7PM CET",
-  // Where the form sends leads (GoHighLevel / Zapier / Make webhook). Leave empty to test.
-  webhookUrl: "",
-  // Where to send people after they sign up (thank-you page). Leave empty to show the in-page message.
-  thankYouUrl: ""
-};
-/* ==================================================== */
+(() => {
+  const $ = s => document.querySelector(s), S = SETTINGS;
+  const start = new Date(S.webinarStart), end = +start + S.webinarMinutes * 6e4;
 
-document.getElementById("topbarText").textContent = SETTINGS.topbarText;
-document.getElementById("yr").textContent = new Date().getFullYear();
+  // Dates are shown in each visitor's own time zone
+  const day = start.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+  const time = start.toLocaleTimeString("en-US", {hour:"numeric", minute: start.getMinutes() ? "2-digit" : undefined, timeZoneName:"short"});
+  $("#doneWhen").textContent = `See you live: ${day}, ${time}.`;
+  document.querySelectorAll(".co").forEach(e => e.textContent = S.companyName);
+  [[".lp",S.privacyUrl],[".lt",S.termsUrl],[".lc",S.contactUrl]].forEach(([c,u]) => document.querySelectorAll(c).forEach(a => a.href = u));
+  $("#yr").textContent = new Date().getFullYear();
 
-// Countdown: days (hidden on the last day) / hours / minutes / seconds until the start time
-(function(){
-  const end = new Date(SETTINGS.webinarStart).getTime();
-  const dd = document.getElementById("tD"), dBox = document.getElementById("dBox"), h = document.getElementById("tH"), m = document.getElementById("tM"), s = document.getElementById("tS");
-  const p = n => String(n).padStart(2,"0");
-  let first = true;
+  const items = ["100% free live workshop","Losing months included","No trading experience needed","Runs on MetaTrader 5","2,300+ members in Jan’s free community","Live with Jan"];
+  $("#tick").innerHTML = [...items,...items,...items,...items].map(t => `<span>${t}</span>`).join("");
+
+  // Countdown
+  const units = Object.fromEntries([...document.querySelectorAll("#clock div")].map(e => [e.dataset.u, e]));
   function tick(){
-    let d = Math.max(0, Math.floor((end - Date.now())/1000));
-    if (first){ document.getElementById("startsText").textContent = d > 0 ? SETTINGS.startsText : "Workshop is live now!"; first = false; }
-    const days = Math.floor(d/86400); dBox.style.display = days ? "" : "none"; dd.textContent = p(days);
-    h.textContent = p(Math.floor(d%86400/3600)); m.textContent = p(Math.floor(d%3600/60)); s.textContent = p(d%60);
+    const now = Date.now(), left = Math.max(0, Math.floor((start - now) / 1000));
+    const v = {d:Math.floor(left/86400), h:Math.floor(left/3600)%24, m:Math.floor(left/60)%60, s:left%60};
+    for (const u in v) units[u].firstChild.textContent = String(v[u]).padStart(2,"0");
+    units.d.hidden = !v.d;
+    $("#clock").hidden = !left;
+    const [bar, when] = left ? [`Free live workshop: ${day} @ ${time}`, `${day} @ ${time}`]
+      : now < end ? ["We’re live right now. Join free!", "Live right now"]
+      : ["This workshop has ended. Get the next date!", "Get invited to the next one"];
+    if ($("#barText").textContent !== bar) { $("#barText").textContent = bar; $("#when").textContent = when; }
   }
   tick(); setInterval(tick, 1000);
-})();
 
-// Form: checks name + email, sends to the webhook, then shows thanks / redirects
-document.getElementById("optin").addEventListener("submit", async function(e){
-  e.preventDefault();
-  const f = new FormData(this), err = document.getElementById("err");
-  const name = (f.get("first_name")||"").trim(), email = (f.get("email")||"").trim();
-  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.style.display = "block"; return; }
-  err.style.display = "none";
-  const btn = this.querySelector("button"); btn.disabled = true; btn.querySelector(".l1").textContent = "Saving your seat…";
-  const phone = (f.get("phone")||"").replace(/[^\d]/g,"");
-  const data = {
-    first_name: name, email,
-    phone: phone ? f.get("country_code") + phone : "",
-    source: "algojan-workshop-optin",
-    ...Object.fromEntries(new URLSearchParams(location.search)) // keeps utm_* and fbclid
-  };
-  if (SETTINGS.webhookUrl) {
-    try { await fetch(SETTINGS.webhookUrl, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)}); } catch(_) {}
-  }
-  if (typeof fbq === "function") fbq("track","Lead");
-  if (SETTINGS.thankYouUrl) { location.href = SETTINGS.thankYouUrl; return; }
-  this.style.display = "none"; document.getElementById("thanks").style.display = "block";
-});
+  // Country code, pre-picked from the visitor's time zone
+  const C = "US 1 New_York,GB 44 London,DE 49 Berlin,NL 31 Amsterdam,CH 41 Zurich,AT 43 Vienna,BE 32 Brussels,FR 33 Paris,ES 34 Madrid,IT 39 Rome,PT 351 Lisbon,IE 353 Dublin,DK 45 Copenhagen,SE 46 Stockholm,NO 47 Oslo,FI 358 Helsinki,PL 48 Warsaw,CZ 420 Prague,GR 30 Athens,RO 40 Bucharest,CA 1 Toronto,AU 61 Sydney,NZ 64 Auckland,AE 971 Dubai,SA 966 Riyadh,ZA 27 Johannesburg,NG 234 Lagos,KE 254 Nairobi,IN 91 Kolkata,PK 92 Karachi,SG 65 Singapore,MY 60 Kuala_Lumpur,TH 66 Bangkok,PH 63 Manila,ID 62 Jakarta,BR 55 Sao_Paulo,MX 52 Mexico_City".split(",").map(x => x.split(" "));
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "", sel = $("[name=country]");
+  C.forEach(([c,n,z]) => sel.add(new Option(`${c} +${n}`, n, false, tz.endsWith("/" + z))));
+
+  // Sign-up form
+  const form = $("#form"), err = $("#err"), btn = form.querySelector("button"), label = btn.querySelector("strong");
+  const fail = (msg, el) => { err.textContent = msg; err.hidden = false; if (el) { el.setAttribute("aria-invalid","true"); el.focus(); } };
+  form.addEventListener("input", e => { e.target.removeAttribute("aria-invalid"); err.hidden = true; });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = form.elements, name = f.first_name.value.trim(), email = f.email.value.trim(), raw = f.phone.value.trim();
+    if (!name) return fail("Please enter your first name.", f.first_name);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Please check your email address.", f.email);
+    let digits = raw.replace(/\D/g, "");
+    if (raw && (digits.length < 6 || digits.length > 15)) return fail("Please check your mobile number, or leave it empty.", f.phone);
+    const phone = !digits ? "" : raw.startsWith("+") ? "+" + digits : digits.startsWith("00") ? "+" + digits.slice(2) : "+" + f.country.value + (f.country.value === "39" ? digits : digits.replace(/^0/, ""));
+    const data = new URLSearchParams();
+    new URLSearchParams(location.search).forEach((v,k) => { if (/^(utm_\w+|fbclid|gclid|ttclid)$/.test(k)) data.set(k, v); });
+    data.set("first_name", name); data.set("email", email); data.set("phone", phone); data.set("webinar_start", S.webinarStart); data.set("source", "algo-autopilot-workshop");
+
+    const old = label.textContent; btn.disabled = true; label.textContent = "Saving your seat…";
+    if (S.webhookUrl) {
+      try { const r = await fetch(S.webhookUrl, {method:"POST", body:data}); if (!r.ok) throw 0; }
+      catch { btn.disabled = false; label.textContent = old; return fail("That didn’t go through. Please try again."); }
+      if (window.fbq) fbq("track", "Lead");
+      if (S.thankYouUrl) { location.href = S.thankYouUrl; return; }
+    } else $("#test").hidden = false;
+    $("#doneName").textContent = name; form.hidden = true; $("#done").hidden = false; $("#done").focus();
+  });
+})();
 </script>
 </body>
 </html>
