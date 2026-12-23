@@ -9,8 +9,9 @@
 <meta property="og:description" content="I failed 10 prop firm challenges by hand. Let me show you how I use trading bots instead.">
 <meta property="og:image" content="assets/share.jpg">
 <meta name="theme-color" content="#0a0702">
-<link rel="icon" href="assets/jan-avatar.webp">
+<link rel="icon" href="assets/icon.png">
 <link rel="preload" href="assets/mona.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/hero-phone.webp" media="(max-width:640px)">
 <link rel="preload" as="image" href="assets/hero-desktop.webp" media="(min-width:641px)">
 
@@ -29,104 +30,91 @@ const SETTINGS = {
 
 <style>
 @font-face{font-family:"Mona Sans";src:url(assets/mona.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-display:swap}
-@font-face{font-family:"Mona Sans";src:url(assets/mona-italic.woff2) format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:italic;font-display:swap}
-:root{--gold:#f0bf52;--gold-lt:#ffe6a3;--ink:#1b1204;--metal:linear-gradient(180deg,#fff3cd,#f3cd72 45%,#d79a35);--soft:#c9bda5}
+@font-face{font-family:"Poppins";src:url(assets/poppins-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Poppins";src:url(assets/poppins-700.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#050505;--gold:#edb84c;--ink:#17130b;--metal:linear-gradient(180deg,#f7dc97,#dba53f);--soft:#c4c4c4;--head:"Poppins",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{font-family:"Mona Sans",system-ui,sans-serif;color:#fff;background:#060401;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:"Mona Sans",system-ui,sans-serif;color:#fff;background:var(--bg);line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-.wide{font-stretch:118%}
 
-.bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:10px;min-height:38px;padding:6px 14px;background:#0a0702;border-bottom:1px solid rgba(240,191,82,.35);font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;text-align:center}
-.dot{flex:none;width:9px;height:9px;border-radius:50%;background:#f0202f;animation:p 1.8s infinite}
-@keyframes p{0%{box-shadow:0 0 0 0 rgba(240,32,47,.7)}80%,100%{box-shadow:0 0 0 9px rgba(240,32,47,0)}}
+.bar{width:min(820px,100%);margin:0 auto;padding:7px 14px;border-radius:0 0 14px 14px;background:#d8152d;font-size:15px;font-weight:800;letter-spacing:.05em;line-height:1.35;text-align:center;text-transform:uppercase}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;background:#fff;animation:p 1.8s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}80%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
 
-.top{background:radial-gradient(900px 520px at 50% 0,rgba(160,102,22,.34),transparent 72%),linear-gradient(180deg,#060401 0,#0b0702 45%,#3a2608 100%);padding:4px 16px 56px}
-.art{display:block;width:min(620px,100%);aspect-ratio:1200/470;margin:0 auto}
+.top{padding:8px 16px 48px}
+.art{display:block;width:min(680px,100%);aspect-ratio:1200/470;margin:0 auto}
 .art img{display:block;width:100%;height:100%}
-
-.host{position:relative;display:flex;align-items:center;gap:9px;width:max-content;margin:-4px auto 14px;padding:5px 15px 5px 6px;border-radius:99px;background:var(--metal);color:var(--ink);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 0 28px rgba(240,180,70,.35)}
-.host img{width:28px;height:28px;border-radius:50%}
-.host span{padding-left:10px;border-left:1px solid rgba(27,18,4,.35);font-weight:650;display:flex;align-items:center;gap:6px}
-
-h1{max-width:880px;margin:0 auto;text-align:center;text-wrap:balance;font-size:35px;font-weight:850;font-stretch:116%;line-height:1.1;letter-spacing:-.022em}
-h1 em{font-weight:500}
-h1 b{font-weight:inherit;background:linear-gradient(180deg,#fff0c0,#f4c65c 55%,#dc9d35);-webkit-background-clip:text;background-clip:text;color:transparent}
-h1 u{text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px;text-decoration-skip-ink:none}
-.sub{margin:12px auto 0;text-align:center;text-wrap:balance;font-size:19px;color:#ddd3c0}
-.sub b{color:#fff}
-.not{margin-top:4px;text-align:center;font-size:13px;color:#ff8178}
-
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:620px;margin:16px auto 0;padding:0;list-style:none}
-.facts li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:rgba(18,12,3,.8);border:1px solid rgba(240,191,82,.28);font-size:16px;font-weight:750;line-height:1.2}
-.facts svg{flex:none;width:34px;height:34px;padding:8px;border-radius:50%;background:var(--metal);color:var(--ink)}
-.facts small{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gold)}
+.host{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 6px;color:var(--gold);font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+h1{max-width:820px;margin:0 auto;text-align:center;text-wrap:balance;font:700 37px/1.16 var(--head);letter-spacing:-.035em}
+h1 b{font-weight:inherit;color:var(--gold)}
+h1 i{font-style:normal;color:#ff6b6b}
+.not{margin-top:6px;text-align:center;font-size:15px;color:#ff7d7d}
+.date{display:flex;align-items:center;gap:11px;width:max-content;max-width:100%;margin:12px auto 0;padding:9px 20px;border-radius:99px;background:#d8152d;font:600 17px/1.3 var(--head)}
 
 /* ticket */
-.ticket{max-width:620px;margin:16px auto 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(255,214,122,.6),0 0 70px rgba(240,170,50,.3),0 30px 60px rgba(0,0,0,.5);scroll-margin-top:12px}
-.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px 14px;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#46310f,#1a1104);border-bottom:3px dashed #fff}
-.head h2{font-size:21px;font-weight:850;font-stretch:110%;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase}
-.head p{margin-top:4px;font-size:13.5px;font-weight:750;color:var(--gold-lt)}
+.ticket{max-width:620px;margin:14px auto 0;border-radius:18px;background:#fff;box-shadow:0 0 0 1px rgba(237,184,76,.45);scroll-margin-top:12px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px 14px;border-radius:17px 17px 0 0;background:linear-gradient(180deg,#3a3a3a,#1c1c1c);border-bottom:3px dashed #fff}
+.head h2{font:700 21px/1.15 var(--head);letter-spacing:-.02em;text-transform:uppercase}
+.head p{margin-top:2px;font-size:15px;font-weight:700;color:var(--gold)}
 .clock{display:flex;gap:5px}
 .clock div{width:54px;padding:6px 0 5px;border-radius:9px;background:var(--metal);color:var(--ink);text-align:center;box-shadow:inset 0 1px 0 #fff}
-.clock b{display:block;font-size:22px;font-weight:850;font-stretch:112%;line-height:1}
+.clock b{display:block;font:700 22px/1 var(--head)}
 .clock small{display:block;margin-top:3px;font-size:10px;font-weight:750;line-height:1}
 form{padding:16px 18px 18px}
-.in{display:block;width:100%;height:54px;margin-bottom:10px;padding:0 17px;border:1px solid #cfc6b4;border-radius:10px;background:#fcfbf8;color:#1b1204;font:550 17px "Mona Sans",sans-serif}
-.in::placeholder{color:#716857;opacity:1}
+.in{display:block;width:100%;height:54px;margin-bottom:10px;padding:0 17px;border:1px solid #cfcfcf;border-radius:10px;background:#fafafa;color:#141414;font:550 17px "Mona Sans",sans-serif}
+.in::placeholder{color:#666;opacity:1}
 .in:focus,select:focus{outline:3px solid rgba(240,180,60,.55);outline-offset:0;border-color:#b77d1f}
 .in[aria-invalid=true]{border-color:#cf2230;background:#fff5f4}
 .tel{display:flex}
-.tel select{flex:none;width:104px;height:54px;padding:0 24px 0 12px;border:1px solid #cfc6b4;border-right:0;border-radius:10px 0 0 10px;font:650 16px "Mona Sans",sans-serif;color:#1b1204;-webkit-appearance:none;appearance:none;background:#f3eee2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23443' fill='none' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center}
+.tel select{flex:none;width:104px;height:54px;padding:0 24px 0 12px;border:1px solid #cfcfcf;border-right:0;border-radius:10px 0 0 10px;font:650 16px "Mona Sans",sans-serif;color:#141414;-webkit-appearance:none;appearance:none;background:#f1f1f1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23443' fill='none' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 10px center}
 .tel .in{border-radius:0 10px 10px 0;min-width:0}
 .err{margin:0 0 10px;color:#b3131f;font-size:15px;font-weight:650}
 .go{display:block;width:100%;padding:15px 10px 14px;border:0;border-radius:12px;cursor:pointer;text-align:center;text-decoration:none;color:#fff;font-family:inherit;background:linear-gradient(180deg,#2fca61,#14944a 60%,#0e7f40);box-shadow:0 0 0 3px rgba(40,190,90,.22),0 10px 24px rgba(15,120,60,.35),inset 0 1px 0 rgba(255,255,255,.5);transition:filter .15s,transform .15s}
 .go:hover{filter:brightness(1.07)}.go:active{transform:translateY(2px)}.go:focus-visible{outline:3px solid #111;outline-offset:3px}
 .go[disabled]{opacity:.75;cursor:wait}
-.go strong{display:block;font-size:27px;font-weight:900;font-stretch:108%;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,60,25,.4)}
+.go strong{display:block;font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.02em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,60,25,.4)}
 .go span{display:block;margin-top:3px;font-size:14px;font-weight:650}
-.crew{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;color:#4b4232;font-size:15px}
-.crew b{color:#1b1204}.crew svg{color:#17994d;flex:none}
-.done{padding:34px 24px;text-align:center;color:#1b1204}
-.done h3{font-size:27px;font-weight:850;font-stretch:110%;line-height:1.15}
-.done p{margin:10px auto 0;max-width:420px;color:#4b4232;font-size:17px}
+.crew{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:14px;color:#444;font-size:15px}
+.crew b{color:#141414}.crew svg{color:#17994d;flex:none}
+.done{padding:34px 24px;text-align:center;color:#141414}
+.done h3{font:700 26px/1.2 var(--head)}
+.done p{margin:10px auto 0;max-width:420px;color:#444;font-size:17px}
 .done .test{margin-top:16px;padding:10px;border-radius:8px;background:#fff0ce;color:#6b4300;font-size:14px;font-weight:650}
 .xs{font-style:inherit}
 [hidden]{display:none!important}
-.fine{max-width:600px;margin:18px auto 0;text-align:center;font-size:12px;line-height:1.5;color:#b9ad95}
+.fine{max-width:600px;margin:18px auto 0;text-align:center;font-size:12px;line-height:1.5;color:#a6a6a6}
 
-.see{padding:54px 16px 58px;background:#0c0803}
-.see h2{text-align:center;text-wrap:balance;font-size:32px;font-weight:850;font-stretch:114%;line-height:1.12;letter-spacing:-.02em}
+.see{padding:54px 16px 58px;background:#101010}
+.see h2{text-align:center;text-wrap:balance;font:700 31px/1.18 var(--head);letter-spacing:-.03em}
 .see ul{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:980px;margin:30px auto 34px;padding:0;list-style:none}
-.see li{padding-top:16px;border-top:3px solid var(--gold);color:var(--soft);font-size:16.5px}
-.see li b{display:block;margin-bottom:6px;color:#fff;font-size:20px;font-weight:800;font-stretch:108%;line-height:1.2}
+.see li{padding-top:16px;border-top:1px solid #3a3a3a;color:var(--soft);font-size:16.5px}
+.see li b{display:block;margin-bottom:6px;color:#fff;font:600 20px/1.3 var(--head);letter-spacing:-.02em}
 .see .go{max-width:440px;margin:0 auto}
 
-.tick{overflow:hidden;background:var(--metal);color:var(--ink)}
+.tick{overflow:hidden;background:#1b1b1b;color:#fff}
 .tick div{display:flex;width:max-content;animation:t 46s linear infinite}
-.tick span{padding:13px 0 13px 26px;font-size:15px;font-weight:800;white-space:nowrap}
-.tick span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:26px;background:var(--ink);transform:rotate(45deg) translateY(-2px);opacity:.55}
+.tick span{padding:13px 0 13px 26px;font-size:15px;font-weight:700;white-space:nowrap}
+.tick span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:26px;background:var(--gold);transform:rotate(45deg) translateY(-2px)}
 @keyframes t{to{transform:translateX(-50%)}}
 
-footer{padding:44px 18px 60px;background:#000;text-align:center;font-size:13.5px;line-height:1.6;color:#a0967f}
-footer .logo{font-size:30px;font-weight:900;font-stretch:125%;letter-spacing:-.03em;background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer{padding:44px 18px 60px;background:#000;text-align:center;font-size:13.5px;line-height:1.6;color:#9a9a9a}
+footer .logo{font:700 26px/1.2 var(--head);letter-spacing:-.03em;color:#fff}
 footer nav{margin:12px 0 20px;display:flex;justify-content:center;gap:22px;color:#fff;font-weight:650}
 footer p{max-width:900px;margin:12px auto 0}
 
 @media(max-width:640px){
-  .bar{font-size:12px;min-height:32px;padding:5px 8px;gap:7px;letter-spacing:0}
-  .top{padding:0 12px 40px}
-  .art{width:334px;max-width:100%;aspect-ratio:780/470}
-  .host{font-size:11.5px;margin:-6px auto 9px;padding:3px 12px 3px 4px}.host img{width:24px;height:24px}
-  h1{font-size:22.5px;line-height:1.12;font-stretch:108%}
-  h1 u{text-decoration-thickness:2px;text-underline-offset:3px}
-  .sub{font-size:15px;line-height:1.35;margin-top:7px}
-  .not{font-size:12px;margin-top:2px}
+  .bar{width:calc(100% - 24px);font-size:12.5px;padding:6px 8px;letter-spacing:.02em}
+  .top{padding:6px 12px 36px}
+  .art{width:366px;max-width:100%;aspect-ratio:760/470}
+  .host{font-size:12.5px;gap:6px;margin:3px 0 4px;letter-spacing:.06em}
+  h1{font-size:23px;line-height:1.18}
+  .not{font-size:13px;margin-top:4px}
+  .date{font-size:14.5px;padding:6px 15px;margin-top:8px;gap:9px}
   .xs{display:none}
-  .facts{gap:5px;margin-top:8px}.facts li{justify-content:center;text-align:center;padding:5px 3px;font-size:12.5px;border-radius:9px}.facts svg{display:none}.facts small{font-size:9.5px;letter-spacing:.02em}
   .ticket{margin-top:10px;border-radius:15px}
   .head{padding:9px 11px 10px;border-radius:14px 14px 0 0;gap:6px}
-  .head h2{font-size:17px}.head p{font-size:11.5px;margin-top:2px}
+  .head h2{font-size:16.5px}.head p{font-size:13px;margin-top:0}
   .clock{gap:3px}.clock div{width:38px;padding:5px 0 4px;border-radius:7px}.clock b{font-size:16px}.clock small{font-size:9px}
   form{padding:10px 11px 13px}
   .in,.tel select{height:48px}.in{margin-bottom:7px;padding:0 14px;font-size:16px}.tel select{width:96px}
@@ -135,37 +123,30 @@ footer p{max-width:900px;margin:12px auto 0}
   .see{padding:40px 18px 44px}.see h2{font-size:25px}.see ul{grid-template-columns:1fr;gap:22px;margin:24px auto 28px}
   footer nav{flex-wrap:wrap}
 }
-@media(max-width:350px){.bar{font-size:10.5px}.host{font-size:10px;gap:6px}.host span{padding-left:6px}h1{font-size:20px}.head{flex-direction:column;text-align:center}}
+@media(max-width:350px){.bar{font-size:11px}.host{font-size:11px}h1{font-size:20px}.date{font-size:13px;padding:6px 12px}.head{flex-direction:column;text-align:center}}
 @media(prefers-reduced-motion:reduce){.tick div,.dot{animation:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="bar wide"><i class="dot"></i><span id="barText">100% free live workshop</span></div>
+<div class="bar"><span id="barText">100% free live workshop</span></div>
 
 <main>
 <section class="top">
   <picture class="art">
     <source media="(max-width:640px)" srcset="assets/hero-phone.webp">
-    <img src="assets/hero-desktop.webp" width="1200" height="470" alt="Jan, host of the Algo Autopilot live workshop. Cards show: $100K challenge passed, verification passed, prop firm payout received, and October 2026 down 10 percent.">
+    <img src="assets/hero-desktop.webp" width="1200" height="470" alt="Jan, host of the Algo Autopilot workshop, with his Passed FTMO Challenge, Passed FTMO Verification and Blue Guardian Funded certificates, and his trading desk.">
   </picture>
 
-  <div class="host"><img src="assets/jan-avatar.webp" alt="">Hosted by Algo Jan
-    <span>13K+ followers <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1877f2" d="m12 1 3 2.4 3.8-.3 1 3.7 3.1 2.2L21.5 12l1.4 3.5-3.1 2.2-1 3.7-3.8-.3L12 23l-3-2.4-3.8.3-1-3.7-3.1-2.200L2.5 12 1.1 8.500l3.1-2.2 1-3.7 3.8.3z"/><path d="m7.5 12.2 3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span></div>
+  <div class="host">Hosted by Algo Jan <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1d8bf1"/><path d="m7 12.3 3.3 3.3 6.7-7" fill="none" stroke="#fff" stroke-width="2.6"/></svg></div>
 
-  <h1>“<em>I Failed 10 Challenges.</em> Now I’ll Show You The <b>SIMPLEST</b> Way To <b>Get FUNDED</b> With Trading Bots, Using <u>My ‘Algo Autopilot’ Method</u>”</h1>
-  <p class="sub">…While You’re At Work, Even If You’ve <b>Never Placed A Trade!</b></p>
+  <h1>“The Simplest Way To <b>Get Funded With Trading Bots</b>… Even If You’ve Failed 10 Challenges Like I Did”<i>*</i></h1>
   <p class="not">*Funding, payouts and results are NOT guaranteed</p>
-
-  <ul class="facts">
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M3 9V6h18v3a3 3 0 0 0 0 6v3H3v-3a3 3 0 0 0 0-6zM14 6v12"/></svg><div><small>Cost to attend</small>100% Free</div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M12 2.5 20 6v6c0 5-3.5 8-8 9.500C7.5 20 4 17 4 12V6zM8.5 12l2.5 2.5 4.5-5"/></svg><div><small>Requires</small>No Experience</div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 8h14v11H5zM12 8V4M9 13v1.500M15 13v1.500M2 12v4M22 12v4"/></svg><div><small>Built for</small>Prop Firm Rules</div></li>
-  </ul>
+  <div class="date"><span class="dot"></span><span id="dateText">Live online workshop</span></div>
 
   <div class="ticket" id="register">
     <div class="head">
-      <div><h2>Save your <i class="xs">free </i>seat</h2><p id="when">Live online workshop</p></div>
+      <div><h2>Save your <i class="xs">free </i>seat</h2><p id="when">Workshop starts in:</p></div>
       <div class="clock" id="clock" role="timer" aria-label="Time until the workshop starts">
         <div data-u="d"><b>00</b><small>DAYS</small></div><div data-u="h"><b>00</b><small>HRS</small></div><div data-u="m"><b>00</b><small>MIN</small></div><div data-u="s"><b>00</b><small>SEC</small></div>
       </div>
@@ -201,7 +182,7 @@ footer p{max-width:900px;margin:12px auto 0}
 <div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
 <footer>
-  <div class="logo">ALGO JAN</div>
+  <div class="logo">Algo Jan</div>
   <nav><a class="lp" href="#">Privacy Policy</a><a class="lt" href="#">Terms of Service</a><a class="lc" href="#">Contact</a></nav>
   <div>© <span id="yr"></span> <span class="co"></span>. All rights reserved.</div>
   <p>Trading forex, CFDs and futures is high risk and you can lose all the money you put in, including prop firm challenge fees. My results are my own and are not typical. I have had losing months and have lost trading accounts. Past performance does not guarantee future results, and trading bots can and do lose money.</p>
@@ -217,6 +198,7 @@ footer p{max-width:900px;margin:12px auto 0}
   // Dates are shown in each visitor's own time zone
   const day = start.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
   const time = start.toLocaleTimeString("en-US", {hour:"numeric", minute: start.getMinutes() ? "2-digit" : undefined, timeZoneName:"short"});
+  const longDay = start.toLocaleDateString("en-US", {weekday:"long", month:"long", day:"numeric"});
   $("#doneWhen").textContent = `See you live: ${day}, ${time}.`;
   document.querySelectorAll(".co").forEach(e => e.textContent = S.companyName);
   [[".lp",S.privacyUrl],[".lt",S.termsUrl],[".lc",S.contactUrl]].forEach(([c,u]) => document.querySelectorAll(c).forEach(a => a.href = u));
@@ -233,10 +215,10 @@ footer p{max-width:900px;margin:12px auto 0}
     for (const u in v) units[u].firstChild.textContent = String(v[u]).padStart(2,"0");
     units.d.hidden = !v.d;
     $("#clock").hidden = !left;
-    const [bar, when] = left ? [`Free live workshop: ${day} @ ${time}`, `${day} @ ${time}`]
+    const [bar, when] = left ? ["100% free online workshop", "Workshop starts in:"]
       : now < end ? ["We’re live right now. Join free!", "Live right now"]
       : ["This workshop has ended. Get the next date!", "Get invited to the next one"];
-    if ($("#barText").textContent !== bar) { $("#barText").textContent = bar; $("#when").textContent = when; }
+    if ($("#barText").textContent !== bar) { $("#barText").textContent = bar; $("#when").textContent = when; $("#dateText").textContent = left ? `${longDay} at ${time}` : when; }
   }
   tick(); setInterval(tick, 1000);
 
